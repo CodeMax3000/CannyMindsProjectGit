@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { runOcrPipeline } from '../src/ocr/ocrPipeline.js';
 import { cleanOcrText } from '../src/ocr/textCleaner.js';
 import { extractInvoiceFields } from '../src/ocr/extractors/invoiceExtractor.js';
+import { extractDocumentFields } from '../src/ocr/extractors/documentExtractor.js';
 import { extractInvoiceNumber } from '../src/ocr/extractors/invoiceNumber.extractor.js';
 import { extractInvoiceDate } from '../src/ocr/extractors/invoiceDate.extractor.js';
 import { extractVendorName } from '../src/ocr/extractors/vendorName.extractor.js';
@@ -128,6 +129,51 @@ test('runOcrPipeline extracts all fields from samples/sample-invoice.pdf', async
       ['gst_number', '33ABCDE1234F1Z5'],
       ['total_amount', 25000],
       ['purchase_order_number', 'PO-2026-045'],
+    ],
+  );
+});
+
+test('extractDocumentFields extracts custom fields for newly created document types', () => {
+  const rawText = cleanOcrText(`
+    MEMORANDUM
+    Date: 04/12/2026
+    Author: Priya Sharma
+    Department: engineering
+    Amount: Rs. 1,500.75
+  `);
+
+  const fields = [
+    { id: 10, name: 'Date', fieldKey: 'date', fieldType: 'DATE' },
+    { id: 11, name: 'Author', fieldKey: 'author', fieldType: 'TEXT' },
+    { id: 12, name: 'Department', fieldKey: 'department', fieldType: 'DROPDOWN', options: ['HR', 'Engineering', 'Finance'] },
+    { id: 13, name: 'Amount', fieldKey: 'amount', fieldType: 'NUMBER' },
+    { id: 14, name: 'Reviewer', fieldKey: 'reviewer', fieldType: 'TEXT' },
+  ];
+
+  const extracted = extractDocumentFields(rawText, fields);
+  assert.deepEqual(
+    extracted.map((item) => [item.field.fieldKey, item.value]),
+    [
+      ['date', '2026-12-04'],
+      ['author', 'Priya Sharma'],
+      ['department', 'Engineering'],
+      ['amount', 1500.75],
+    ],
+  );
+});
+
+test('extractDocumentFields handles inline multi-label lines without bleeding into adjacent fields', () => {
+  const rawText = cleanOcrText('Date: 2026-12-04 Author: John Doe');
+  const fields = [
+    { id: 1, name: 'Date', fieldKey: 'date', fieldType: 'DATE' },
+    { id: 2, name: 'Author', fieldKey: 'author', fieldType: 'TEXT' },
+  ];
+  const extracted = extractDocumentFields(rawText, fields);
+  assert.deepEqual(
+    extracted.map((item) => [item.field.fieldKey, item.value]),
+    [
+      ['date', '2026-12-04'],
+      ['author', 'John Doe'],
     ],
   );
 });

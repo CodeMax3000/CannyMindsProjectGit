@@ -1,7 +1,9 @@
 import { Worker } from 'bullmq';
-import { redis } from '../config/redis.js';
+import { createRedisConnection } from '../config/redis.js';
 import { OCR_QUEUE_NAME } from './ocr.queue.js';
 import { processOcrJob, markOcrFailed } from '../services/documents.service.js';
+
+export const workerRedis = createRedisConnection();
 
 export const ocrWorker = new Worker(
   OCR_QUEUE_NAME,
@@ -16,7 +18,7 @@ export const ocrWorker = new Worker(
       throw error;
     }
   },
-  { connection: redis, concurrency: 2 },
+  { connection: workerRedis, concurrency: 2 },
 );
 
 ocrWorker.on('completed', (job) => {

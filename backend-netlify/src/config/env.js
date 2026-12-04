@@ -40,7 +40,9 @@ function parseCorsOrigin(raw) {
 }
 
 export const env = {
+  backendRoot,
   isServerless,
+  ocrInline: Boolean(isServerless || process.env.OCR_MODE === 'inline'),
   port: Number(process.env.PORT || 4000),
   databaseUrl: process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/ecm_documents',
   databaseSsl: process.env.DATABASE_SSL === 'true',

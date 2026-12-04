@@ -18,6 +18,9 @@ export function SearchResultsList({ results }) {
             <StatusBadge status={result.ocrStatus} />
           </div>
           <p className="muted">{formatDateTime(result.uploadedAt)}</p>
+          {result.ocrStatus === 'FAILED' && result.ocrError && (
+            <p className="form-error">{result.ocrError}</p>
+          )}
           <ul>
             {result.metadata.filter((item) => item.value).map((item) => (
               <li key={item.fieldKey}>

@@ -5,7 +5,7 @@ import { extractGstNumber } from './gstNumber.extractor.js';
 import { extractTotalAmount } from './totalAmount.extractor.js';
 import { extractPoNumber } from './poNumber.extractor.js';
 
-const extractorsByKey = {
+export const extractorsByKey = {
   invoice_number: extractInvoiceNumber,
   invoice_no: extractInvoiceNumber,
   inv_number: extractInvoiceNumber,

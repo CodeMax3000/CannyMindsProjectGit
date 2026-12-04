@@ -1,14 +1,38 @@
+import { access, copyFile } from 'fs/promises';
+import os from 'os';
+import path from 'path';
 import { createWorker } from 'tesseract.js';
+import { env } from '../config/env.js';
 
 let workerPromise;
 let recognitionQueue = Promise.resolve();
 
+async function resolveWorkerOptions() {
+  if (!env.isServerless) return {};
+  const cachePath = os.tmpdir();
+  const bundledLang = path.join(env.backendRoot, 'eng.traineddata');
+  const cachedLang = path.join(cachePath, 'eng.traineddata');
+  try {
+    await access(cachedLang);
+  } catch {
+    try {
+      await access(bundledLang);
+      await copyFile(bundledLang, cachedLang);
+    } catch {
+      // Fall back to tesseract.js default download into tmpdir cachePath.
+    }
+  }
+  return { cachePath };
+}
+
 async function getWorker() {
   if (!workerPromise) {
-    workerPromise = createWorker('eng').catch((error) => {
-      workerPromise = null;
-      throw error;
-    });
+    workerPromise = resolveWorkerOptions()
+      .then((options) => createWorker('eng', undefined, options))
+      .catch((error) => {
+        workerPromise = null;
+        throw error;
+      });
   }
   return workerPromise;
 }

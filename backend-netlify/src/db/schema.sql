@@ -55,6 +55,13 @@ CREATE TABLE IF NOT EXISTS document_metadata_values (
   UNIQUE (document_id, metadata_field_id)
 );
 
+-- Optional binary backup for serverless / ephemeral local storage
+CREATE TABLE IF NOT EXISTS document_files (
+  document_id BIGINT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
+  content BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indexes for fast lookups and multi-field metadata search
 CREATE INDEX IF NOT EXISTS idx_metadata_fields_doc_type
   ON metadata_fields(document_type_id, sort_order);

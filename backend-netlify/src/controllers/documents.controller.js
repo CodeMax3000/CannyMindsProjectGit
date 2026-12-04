@@ -52,13 +52,20 @@ export const retryOcr = asyncHandler(async (req, res) => {
 
 export const file = asyncHandler(async (req, res, next) => {
   const stored = await documentsService.getStoredFile(parsePositiveInt(req.params.id));
+  const filename = stored.originalFilename.replace(/["\r\n]/g, '');
+
   try {
     await access(stored.absolutePath);
+    res.setHeader('Content-Type', stored.mimeType);
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    createReadStream(stored.absolutePath).on('error', next).pipe(res);
   } catch {
-    throw new HttpError(404, 'Stored file is missing');
+    const buffer = await documentsService.getStoredFileBuffer(stored.id);
+    if (!buffer) {
+      throw new HttpError(404, 'Stored file is missing');
+    }
+    res.setHeader('Content-Type', stored.mimeType);
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.send(buffer);
   }
-  const filename = stored.originalFilename.replace(/["\r\n]/g, '');
-  res.setHeader('Content-Type', stored.mimeType);
-  res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
-  createReadStream(stored.absolutePath).on('error', next).pipe(res);
 });
