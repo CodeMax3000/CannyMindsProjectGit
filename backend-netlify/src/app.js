@@ -22,3 +22,5 @@ app.use(['/api', '/.netlify/functions/api'], (req, res) => {
   res.status(404).json({ error: { message: 'API route not found' } });
 });
 app.use(errorHandler);
+
+export default app;

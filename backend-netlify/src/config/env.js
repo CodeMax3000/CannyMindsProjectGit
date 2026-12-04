@@ -8,7 +8,9 @@ dotenv.config();
 const backendRoot = import.meta.url
   ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
   : process.cwd();
-const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const isServerless = Boolean(
+  process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME,
+);
 
 const uploadDir = process.env.UPLOAD_DIR
   ? path.resolve(process.env.UPLOAD_DIR)
@@ -20,6 +22,10 @@ const DEFAULT_CORS_ORIGINS = [
   'http://localhost:5173',
   'https://magnificent-pony-20ec21.netlify.app',
   'https://*--magnificent-pony-20ec21.netlify.app',
+  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
+    : []),
 ];
 
 function patternToMatcher(pattern) {
