@@ -1,0 +1,6 @@
+node_modules/
+.env
+.netlify/
+netlify.zip
+storage/uploads/*
+!storage/uploads/.gitkeep

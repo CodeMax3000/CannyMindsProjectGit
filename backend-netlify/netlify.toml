@@ -1,0 +1,22 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = [
+    "pg-native",
+    "canvas",
+    "pdf-to-img",
+    "pdf-parse",
+    "pdfjs-dist",
+    "tesseract.js",
+    "bullmq",
+    "ioredis"
+  ]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

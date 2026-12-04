@@ -1,0 +1,161 @@
+ecm-document-module/
+├── README.md
+├── .env.example
+├── .gitignore
+│
+├── backend/
+│   ├── package.json
+│   ├── .env.example
+│   ├── src/
+│   │   ├── app.js
+│   │   ├── server.js
+│   │   ├── worker.js
+│   │   │
+│   │   ├── config/
+│   │   │   ├── env.js
+│   │   │   ├── db.js
+│   │   │   ├── redis.js
+│   │   │   └── storage.js
+│   │   │
+│   │   ├── db/
+│   │   │   ├── schema.sql
+│   │   │   ├── migrate.js
+│   │   │   └── seed.js
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── index.js
+│   │   │   ├── documentTypes.routes.js
+│   │   │   ├── metadataFields.routes.js
+│   │   │   ├── documents.routes.js
+│   │   │   └── search.routes.js
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── documentTypes.controller.js
+│   │   │   ├── metadataFields.controller.js
+│   │   │   ├── documents.controller.js
+│   │   │   └── search.controller.js
+│   │   │
+│   │   ├── services/
+│   │   │   ├── documentTypes.service.js
+│   │   │   ├── metadataFields.service.js
+│   │   │   ├── documents.service.js
+│   │   │   ├── documentMetadata.service.js
+│   │   │   └── search.service.js
+│   │   │
+│   │   ├── repositories/
+│   │   │   ├── documentTypes.repo.js
+│   │   │   ├── metadataFields.repo.js
+│   │   │   ├── documents.repo.js
+│   │   │   └── documentMetadata.repo.js
+│   │   │
+│   │   ├── queues/
+│   │   │   ├── ocr.queue.js
+│   │   │   └── ocr.worker.js
+│   │   │
+│   │   ├── ocr/
+│   │   │   ├── ocrPipeline.js
+│   │   │   ├── pdfToImages.js
+│   │   │   ├── tesseractRunner.js
+│   │   │   ├── textCleaner.js
+│   │   │   └── extractors/
+│   │   │       ├── invoiceExtractor.js
+│   │   │       ├── invoiceNumber.extractor.js
+│   │   │       ├── invoiceDate.extractor.js
+│   │   │       ├── vendorName.extractor.js
+│   │   │       ├── gstNumber.extractor.js
+│   │   │       ├── totalAmount.extractor.js
+│   │   │       └── poNumber.extractor.js
+│   │   │
+│   │   ├── storage/
+│   │   │   └── localFileStorage.js
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── upload.middleware.js
+│   │   │   ├── validate.middleware.js
+│   │   │   └── errorHandler.middleware.js
+│   │   │
+│   │   ├── validators/
+│   │   │   ├── metadataField.validator.js
+│   │   │   ├── documentUpload.validator.js
+│   │   │   ├── metadataUpdate.validator.js
+│   │   │   └── search.validator.js
+│   │   │
+│   │   └── utils/
+│   │       ├── fieldValueFormatter.js
+│   │       ├── fieldKeyNormalizer.js
+│   │       └── asyncHandler.js
+│   │
+│   └── storage/
+│       └── uploads/
+│
+└── frontend/
+    ├── package.json
+    ├── index.html
+    ├── .env.example
+    ├── src/
+    │   ├── main.jsx
+    │   ├── App.jsx
+    │   │
+    │   ├── routes/
+    │   │   └── AppRouter.jsx
+    │   │
+    │   ├── layouts/
+    │   │   └── MainLayout.jsx
+    │   │
+    │   ├── api/
+    │   │   ├── client.js
+    │   │   ├── documentTypes.api.js
+    │   │   ├── metadataFields.api.js
+    │   │   ├── documents.api.js
+    │   │   └── search.api.js
+    │   │
+    │   ├── hooks/
+    │   │   ├── useDocumentTypes.js
+    │   │   ├── useMetadataFields.js
+    │   │   ├── useDocument.js
+    │   │   ├── useOcrStatusPolling.js
+    │   │   └── useMetadataSearch.js
+    │   │
+    │   ├── pages/
+    │   │   ├── MetadataConfigPage.jsx
+    │   │   ├── UploadDocumentPage.jsx
+    │   │   ├── SearchDocumentsPage.jsx
+    │   │   └── DocumentViewerPage.jsx
+    │   │
+    │   ├── components/
+    │   │   ├── common/
+    │   │   │   ├── StatusBadge.jsx
+    │   │   │   ├── EmptyState.jsx
+    │   │   │   ├── LoadingSpinner.jsx
+    │   │   │   └── ConfirmDialog.jsx
+    │   │   │
+    │   │   ├── metadata-config/
+    │   │   │   ├── DocumentTypeSelector.jsx
+    │   │   │   ├── MetadataFieldFormModal.jsx
+    │   │   │   ├── MetadataFieldList.jsx
+    │   │   │   └── DropdownOptionsEditor.jsx
+    │   │   │
+    │   │   ├── upload/
+    │   │   │   ├── FileDropzone.jsx
+    │   │   │   ├── DynamicMetadataInputs.jsx
+    │   │   │   └── UploadStatusBanner.jsx
+    │   │   │
+    │   │   ├── search/
+    │   │   │   ├── MetadataSearchForm.jsx
+    │   │   │   ├── SearchFilterRow.jsx
+    │   │   │   └── SearchResultsList.jsx
+    │   │   │
+    │   │   └── viewer/
+    │   │       ├── DocumentPreviewPane.jsx
+    │   │       ├── PdfPreview.jsx
+    │   │       ├── ImagePreview.jsx
+    │   │       ├── MetadataSidePanel.jsx
+    │   │       └── EditableFieldRow.jsx
+    │   │
+    │   ├── utils/
+    │   │   ├── dynamicFieldRenderer.jsx
+    │   │   ├── fieldValidation.js
+    │   │   └── formatters.js
+    │   │
+    │   └── styles/
+    │       └── global.css
